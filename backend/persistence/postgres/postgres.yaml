@@ -52,7 +52,7 @@ spec:
         fsGroup: 5002
       containers:
       - name: postgres
-        image: pgvector/pgvector:pg18
+        image: pgvector/pgvector:0.8.7-pg18-trixie
         ports:
         - containerPort: 5432
         env:
