@@ -42,6 +42,14 @@ kubectl create secret generic openwebui-secret \
 
 Apply the YAML file
 ```
-kubectl apply -f frontend/ai/llm/openwebui.yaml
+kubectl apply -f frontend/ai/llm/openwebui/openwebui.yaml
 ```
 
+### Adminer
+
+To install Adminer, do the following steps
+
+Apply the YAML file
+```
+kubectl apply -f frontend/database/adminer/adminer.yaml
+```

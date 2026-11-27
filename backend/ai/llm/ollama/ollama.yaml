@@ -51,7 +51,7 @@ spec:
       runtimeClassName: nvidia
       containers:
         - name: ollama
-          image: ollama/ollama:0.40.2
+          image: ollama/ollama:0.40.18
           ports:
             - containerPort: 11434
           env:
