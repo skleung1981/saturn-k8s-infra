@@ -48,3 +48,5 @@ This is used to manage the application under saturn-backend and saturn-frontend.
 - AI
   - LLM
     - OpenWebUI
+- Database
+  - Adminer (A web portal for databases management)
