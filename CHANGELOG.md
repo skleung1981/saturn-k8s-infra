@@ -1,7 +1,10 @@
 
 # CHANGE LOG
 
-v3.3.1 - Monthly version upgrade
+v3.3.3 - Correct pgvector version
+- pgvector (pg18 -> 0.8.7-pg18-trixie)
+
+v3.3.2 - Monthly version upgrade
 - Ollama (0.40.2 -> 0.40.18)
 - OpenWebUI (0.12.3 -> 0.13.5)
 - Add Adminer (A web portal for database management) and managed by gitops
