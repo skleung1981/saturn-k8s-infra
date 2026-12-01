@@ -1,0 +1,147 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: frontend-grafana-pv
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
+spec:
+  capacity:
+    storage: 8Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /opt/saturn-frontend/grafana
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: frontend-grafana-pv-claim
+  namespace: saturn-frontend
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
+  labels:
+    app: grafana
+spec:
+  volumeName: frontend-grafana-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 8Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: saturn-frontend
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      securityContext:
+        runAsUser: 964
+        runAsGroup: 5001
+        fsGroup: 5001
+      containers:
+        - name: grafana
+          image: grafana/grafana-enterprise:13.0.14
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /robots.txt
+              port: 3000
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 2
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: 3000
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 250m
+              memory: 750Mi
+          volumeMounts:
+            - name: frontend-grafana-persistent-storage
+              mountPath: /var/lib/grafana
+          env:
+            - name: GF_SERVER_ROOT_URL
+              value: "https://saturn:30088/frontend/grafana"
+            - name: GF_SERVER_SERVE_FROM_SUB_PATH
+              value: "true"
+            - name: GF_DATABASE_TYPE
+              value: postgres
+            - name: GF_DATABASE_HOST
+              value: "postgres-service.saturn-backend.svc.cluster.local:5432"
+            - name: GF_DATABASE_NAME
+              value: grafana
+            - name: GF_DATABASE_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-grafana-user-pass
+                  key: username
+            - name: GF_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-grafana-user-pass
+                  key: password
+            - name: GF_DATABASE_SSL_MODE
+              value: disable
+      volumes:
+        - name: frontend-grafana-persistent-storage
+          persistentVolumeClaim:
+            claimName: frontend-grafana-pv-claim
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana-service
+  namespace: saturn-frontend
+spec:
+  selector:
+    app: grafana
+  ports:
+    - protocol: TCP
+      name: tcp
+      port: 3000
+      targetPort: 3000
+---
+apiVersion: networking.k8s.io/v1 # Note: Standardizing for your version
+kind: Ingress
+metadata:
+  name: grafana-ingress
+  namespace: saturn-frontend
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    # - host: 192.168.0.133
+    - http:
+        paths:
+          - path: /frontend/grafana
+            pathType: Prefix
+            backend:
+              service:
+                name: grafana-service
+                port:
+                  number: 3000
