@@ -1,18 +1,18 @@
 # Saturn K8S Infrastructure 
 
-**This repo is originally from my local CI/CD environment using forgejo, this one you're viewing is the mirror version in GitHub.**
+**This repo originally lives in my local CI/CD environment (Forgejo); the one you're viewing is a mirror on GitHub.**
 
-It is about my new pc 'saturn' that I try to build my local CI/CD environment and applications on it. It involves four major items
+It documents how I built a local CI/CD environment and applications on my new PC, 'saturn'. It covers four major areas:
 
 - CI/CD
-  - Obviously, it is first thing to setup, a CI/CD environment that I could build application. 
-  - Please see README.md in the cicd folder for more details
+  - Naturally, this is the first thing to set up: a CI/CD environment in which I can build applications.
+  - Please see README.md in the cicd folder for more details.
 - Backend
-  - Not only some of shared backend services such as RabbitMQ but also individual applications are located here. 
-  - Please see README.md in the backend folder for more details
+  - Both shared backend services (such as RabbitMQ) and individual applications are located here.
+  - Please see README.md in the backend folder for more details.
 - Frontend
-  - It is a place I will build my applications. They probably are built in form of docker image and deployed to the K8S. 
-  - Please see README.md in the app folder for more details
+  - This is where I build my frontend applications. They are typically built as Docker images and deployed to K8S.
+  - Please see README.md in the frontend folder for more details.
 - DevOps/GitOps
   - Argo CD is used for the whole GitOps process.
 
@@ -20,7 +20,7 @@ It is about my new pc 'saturn' that I try to build my local CI/CD environment an
 ![](./images/saturn-architecture.png)
 
 ### CI (folder: cicd)
-Currently, the following are installed
+The following are currently installed:
 - Forgejo 
 - Jenkins
 - Nexus
@@ -28,7 +28,7 @@ Currently, the following are installed
 - Postgres (For Forgejo and Dependency Track)
 
 ### CD (folder: gitops, namespace: saturn-gitops)
-This is used to manage the application under saturn-backend and saturn-frontend. Applications under saturn-cicd is excluded.
+This is used to manage the applications in saturn-backend and saturn-frontend. Applications in saturn-cicd are excluded.
 - Argo CD
 
 ### Backend (folder: backend, namespace: saturn-backend)
@@ -43,7 +43,7 @@ This is used to manage the application under saturn-backend and saturn-frontend.
 - Monitoring
   - Grafana
   - Prometheus
-- Persistence Storage
+- Persistent Storage
   - Postgres (PGVector)
   - Mongo
   - Valkey
@@ -55,4 +55,4 @@ This is used to manage the application under saturn-backend and saturn-frontend.
   - LLM
     - OpenWebUI
 - Database
-  - Adminer (A web portal for databases management)
+  - Adminer (a web portal for database management)

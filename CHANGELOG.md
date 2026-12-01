@@ -8,6 +8,7 @@ v3.3.4 - Add K8s monitoring tool
   - prometheus
 - Frontend Services
   - Grafana
+- Revise all README.md files
 
 v3.3.3 - Correct pgvector version
 - pgvector (pg18 -> 0.8.7-pg18-trixie)
