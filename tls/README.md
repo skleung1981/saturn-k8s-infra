@@ -1,10 +1,10 @@
 
-Please use the following steps under tls folder
+Run the following steps in the tls folder.
 
 My server name is **saturn**, please change it accordingly.
 
-Create CA Cert (Do it once), and the cert is valid for 10 years
-```
+Create the CA cert (do this once). The cert is valid for 10 years.
+```bash
 cd tls
 
 openssl req -x509 -new -nodes -newkey rsa:4096 -sha256 -days 3650 \
@@ -14,16 +14,16 @@ openssl req -x509 -new -nodes -newkey rsa:4096 -sha256 -days 3650 \
   -addext "keyUsage=critical,keyCertSign,cRLSign"
 ```
 
-Create server key and csr
-```
+Create the server key and CSR:
+```bash
 openssl req -new -nodes -newkey rsa:2048 \
   -keyout saturn-local-server.key.pem -out saturn-local-server.csr \
   -subj "/CN=saturn"
 ```
 
-Set the server extension (Important: CA:FALSE and SAN)
-For Node IP, get the internal ip from ```kubectl get node -o wide```
-```
+Set the server extensions (important: CA:FALSE and SAN).
+For the node IP, get the internal IP from `kubectl get node -o wide`.
+```bash
 cat > saturn-local-server.ext <<'EOF'
 basicConstraints=critical,CA:FALSE
 keyUsage=critical,digitalSignature,keyEncipherment
@@ -38,24 +38,24 @@ IP.2 = <Node IP>
 EOF
 ```
 
-Use CA cert to sign the server cert, the cert is valid in 5 years
-```
+Use the CA cert to sign the server cert. The cert is valid for 5 years.
+```bash
 openssl x509 -req -in saturn-local-server.csr \
   -CA saturn-local-ca.cert.pem -CAkey saturn-local-ca.key.pem -CAcreateserial \
   -out saturn-local-server.cert.pem -days 1825 -sha256 \
   -extfile saturn-local-server.ext
 ```
 
-Check the result
-```
+Check the result:
+```bash
 openssl verify -CAfile saturn-local-ca.cert.pem saturn-local-server.cert.pem
 
 openssl x509 -in saturn-local-server.cert.pem -noout -text \
   | grep -A1 -E "Basic Constraints|Subject Alternative Name"
 ```
 
-Optional, combine the certs if you need the full one
-```
+Optionally, combine the certs if you need the full chain:
+```bash
 cat saturn-local-server.key.pem saturn-local-server.cert.pem saturn-local-ca.cert.pem \
   > saturn-local-server.full.pem
 ```
