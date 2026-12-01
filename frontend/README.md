@@ -45,6 +45,7 @@ Apply the YAML file
 kubectl apply -f frontend/ai/llm/openwebui/openwebui.yaml
 ```
 
+## Database Service
 ### Adminer
 
 To install Adminer, do the following steps
@@ -52,4 +53,21 @@ To install Adminer, do the following steps
 Apply the YAML file
 ```
 kubectl apply -f frontend/database/adminer/adminer.yaml
+```
+
+## Monitoring Service
+### Grafana
+
+Generate a secret key first (Do once only)
+```
+kubectl create secret generic postgres-grafana-user-pass \
+--namespace saturn-frontend \
+--from-literal=username='<username> \
+--from-literal=password='<password>'
+```
+
+To install Grafana, do the following steps
+
+```
+kubectl apply -f frontend/monitoring/grafana/grafana.yaml
 ```

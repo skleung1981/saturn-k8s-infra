@@ -35,9 +35,10 @@ The backend is about the shared services such as RabbitMQ, Valkey, Mongo, Postgr
 ## Notice
 Besides deploy it manually with below steps, all components are managed by Argo CD. Please also read the REAMDE.md under gitops folder
 
-## Persistence Storage
+## Persistence Storages
 
-### SQL - Postgresql 
+### SQL - Postgres (PGVector)
+It is the main RMDBS in most application, and also it support Vector Database.
 
 Create a secret and apply the postgres yaml file (Do once only)
 ```
@@ -73,7 +74,7 @@ kubectl create secret generic valkey-user-pass \
 kubectl apply -f backend/persistence/valkey/valkey.yaml
 ```
 
-## Message Service
+## Message Services
 
 ### RabbitMQ
 
@@ -87,7 +88,7 @@ kubectl create secret generic rabbitmq-user-pass \
 kubectl apply -f backend/message/rabbitmq/rabbitmq.yaml
 ```
 
-## Event Service
+## Event Services
 
 ### Kafka
 
@@ -95,7 +96,7 @@ kubectl apply -f backend/message/rabbitmq/rabbitmq.yaml
 kubectl apply -f backend/event/kafka/kafka.yaml
 ```
 
-## LLM Service
+## LLM Services
 
 ### Ollama
 
@@ -111,7 +112,7 @@ After the pod is running, run the following command to load model (e.g. gpt-oss:
 kubectl -n saturn-backend exec -it deploy/ollama -- ollama pull gpt-oss:20b
 ```
 
-## Search Service
+## Search Services
 ### Searxng
 
 It is required when access internet by OpenWebUI is required.
@@ -128,6 +129,27 @@ kubectl create secret generic searxng-secret \
 Apply the YAML file
 ```
 kubectl apply -f backend/ai/rag/searxng/searxng.yaml
+```
+
+## Monitoring Services
+
+### Node exporter
+It provides the host level information (e.g. CPU, RAM usage)
+```
+kubectl apply -f backend/monitoring/node-exporter/node-exporter.yaml
+```
+
+### kube-state-metrics
+It provides the K8s information such as pods, services.
+** Please note that Cluster Service Account is created. **
+```
+kubectl apply -f backend/monitoring/kube-state-metrics/kube-state-metrics.yaml
+```
+
+### Prometheus
+
+```
+kubectl apply -f backend/monitoring/prometheus/prometheus.yaml
 ```
 
 ## Individual Applications

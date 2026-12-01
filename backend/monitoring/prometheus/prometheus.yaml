@@ -1,0 +1,113 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-settings
+  namespace: saturn-backend
+data:
+  prometheus.yml: |
+    scrape_configs:
+      - job_name: 'node'
+        static_configs:
+          - targets: ['node-exporter-service.saturn-backend.svc.cluster.local:9100']
+            labels:
+              group: 'saturn'
+      - job_name: 'kube-state-metrics'
+        static_configs:
+          - targets: ['kube-state-metrics-service.saturn-backend.svc.cluster.local:8080']
+            labels:
+              group: 'saturn'
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: backend-prometheus-pv
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
+spec:
+  capacity:
+    storage: 8Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /opt/saturn-backend/prometheus
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backend-prometheus-pv-claim
+  namespace: saturn-backend
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
+  labels:
+    app: prometheus
+spec:
+  volumeName: backend-prometheus-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 4Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: saturn-backend
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      securityContext:
+        runAsUser: 965
+        runAsGroup: 5002
+        fsGroup: 5002
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.16.0
+          args:
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --storage.tsdb.retention.time=15d
+            - --storage.tsdb.retention.size=3GB
+            - --web.enable-lifecycle
+          ports:
+            - containerPort: 9090
+          resources:
+            requests:
+              cpu: 250m
+              memory: 750Mi
+          volumeMounts:
+            - name: backend-prometheus-persistent-storage
+              mountPath: /prometheus
+            - name: settings
+              mountPath: /etc/prometheus
+      volumes:
+        - name: backend-prometheus-persistent-storage
+          persistentVolumeClaim:
+            claimName: backend-prometheus-pv-claim
+        - name: settings
+          configMap:
+            name: prometheus-settings
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus-service
+  namespace: saturn-backend
+spec:
+  selector:
+    app: prometheus
+  ports:
+    - protocol: TCP
+      name: tcp
+      port: 9090
+      targetPort: 9090

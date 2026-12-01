@@ -35,12 +35,18 @@ This is used to manage the application under saturn-backend and saturn-frontend.
 - AI
   - LLM
     - Ollama
-    - SearXNG 
-- Postgres
-- Mongo
-- Valkey
-- Rabbitmq
-- Kafka
+    - SearXNG
+- Event
+  - Kafka
+- Message
+  - RabbitMQ
+- Monitoring
+  - Grafana
+  - Prometheus
+- Persistence Storage
+  - Postgres (PGVector)
+  - Mongo
+  - Valkey
 - Applications 
   - UK Weather Services
 

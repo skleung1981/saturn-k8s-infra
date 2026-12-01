@@ -103,6 +103,30 @@ kubectl apply -f gitops/platforms/setup-backend-postgres.yaml
 kubectl apply -f gitops/platforms/setup-backend-ollama.yaml
 ```
 
+#### Node Exporter
+
+```
+kubectl apply -f gitops/platforms/setup-backend-node-exporter.yaml
+```
+
+#### Kube State Metrics Exporter
+
+```
+kubectl apply -f gitops/platforms/setup-kube-state-metrics.yaml
+```
+
+#### Prometheus
+
+```
+kubectl apply -f gitops/platforms/setup-backend-prometheus.yaml
+```
+
+#### Grafana
+
+```
+kubectl apply -f gitops/platforms/setup-frontend-grafana.yaml 
+```
+
 ### Individual Applications
 
 It is not necessary to apply it manually because Argo CD will do it for you if repo is changed.

@@ -1,6 +1,14 @@
 
 # CHANGE LOG
 
+v3.3.4 - Add K8s monitoring tool
+- Backend Services
+  - node-exporter
+  - kube-state-metrics
+  - prometheus
+- Frontend Services
+  - Grafana
+
 v3.3.3 - Correct pgvector version
 - pgvector (pg18 -> 0.8.7-pg18-trixie)
 
