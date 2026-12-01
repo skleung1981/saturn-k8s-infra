@@ -15,3 +15,7 @@ spec:
   clusterResourceWhitelist:
     - group: ""
       kind: PersistentVolume
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
