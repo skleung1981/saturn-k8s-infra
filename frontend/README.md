@@ -62,7 +62,7 @@ Generate a secret key first (do once only):
 ```bash
 kubectl create secret generic postgres-grafana-user-pass \
 --namespace saturn-frontend \
---from-literal=username='<username> \
+--from-literal=username='<username>' \
 --from-literal=password='<password>'
 ```
 

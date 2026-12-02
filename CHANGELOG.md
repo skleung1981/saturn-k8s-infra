@@ -1,6 +1,9 @@
 
 # CHANGE LOG
 
+v3.3.5 - Correct UK Weather Service
+- Port should be 8080 not 8000
+
 v3.3.4 - Add K8s monitoring tool
 - Backend Services
   - node-exporter

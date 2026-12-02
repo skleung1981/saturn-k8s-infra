@@ -21,10 +21,12 @@ spec:
         fsGroup: 5002
       containers:
         - name: uk-weather-services
-          image: saturn:30088/uk-weather-services:0.1.7
+          image: saturn:30088/uk-weather-services:0.1.8
           ports:
-            - containerPort: 8000
+            - containerPort: 8080
           env:
+            - name: ROOT_PATH
+              value: /backend/uk-weather-services
             - name: MET_OFFICE_WARNING_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -46,7 +48,7 @@ spec:
     app: uk-weather-services
   ports:
     - port: 8080
-      targetPort: 8000
+      targetPort: 8080
 ---
 apiVersion: networking.k8s.io/v1 # Note: Standardizing for your version
 kind: Ingress
@@ -54,7 +56,6 @@ metadata:
   name: uk-weather-services-ingress
   namespace: saturn-backend
   annotations:
-    kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/use-regex: "true"
