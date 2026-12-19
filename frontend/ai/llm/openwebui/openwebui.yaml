@@ -68,6 +68,12 @@ spec:
           volumeMounts:
             - name: open-webui
               mountPath: /app/backend/data
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 3Gi
       volumes:
         - name: open-webui
           persistentVolumeClaim:
@@ -92,19 +98,17 @@ metadata:
   name: openwebui-ingress
   namespace: saturn-frontend
   annotations:
-    kubernetes.io/ingress.class: nginx    
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
   ingressClassName: nginx
   rules:
-  # - host: 192.168.0.133
-  - http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: openwebui-service
-            port:
-              number: 8080
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: openwebui-service
+                port:
+                  number: 8080

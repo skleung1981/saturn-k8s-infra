@@ -22,6 +22,12 @@ spec:
           image: adminer:6.3.1-standalone
           ports:
             - containerPort: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
 ---
 apiVersion: v1
 kind: Service
@@ -42,13 +48,11 @@ metadata:
   name: adminer-ingress
   namespace: saturn-frontend
   annotations:
-    kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
   ingressClassName: nginx
   rules:
-    # - host: 192.168.0.133
     - http:
         paths:
           - path: /frontend/adminer
