@@ -47,26 +47,34 @@ spec:
         runAsGroup: 5000
         fsGroup: 5000
       containers:
-      - name: nexus
-        image: sonatype/nexus3:3.96.5
-        ports:
-        - containerPort: 8081
-        - containerPort: 8082
-        env:
-        - name: NEXUS_CONTEXT
-          value: cicd/nexus/
-        volumeMounts:
-        - name: nexus-persistent-storage
-          mountPath: /nexus-data
-        readinessProbe:
-          tcpSocket:
-            port: 8081
-          initialDelaySeconds: 60
-          periodSeconds: 10  
+        - name: nexus
+          image: sonatype/nexus3:3.96.5
+          ports:
+            - containerPort: 8081
+            - containerPort: 8082
+          env:
+            - name: NEXUS_CONTEXT
+              value: cicd/nexus/
+            - name: INSTALL4J_ADD_VM_PARAMS
+              value: "-Xms2g -Xmx2g -XX:MaxDirectMemorySize=2g -Djava.util.prefs.userRoot=/nexus-data/javaprefs"
+          volumeMounts:
+            - name: nexus-persistent-storage
+              mountPath: /nexus-data
+          resources:
+            requests:
+              cpu: 500m
+              memory: 4Gi
+            limits:
+              memory: 6Gi
+          readinessProbe:
+            tcpSocket:
+              port: 8081
+            initialDelaySeconds: 60
+            periodSeconds: 10
       volumes:
-      - name: nexus-persistent-storage
-        persistentVolumeClaim:
-          claimName: nexus-pv-claim
+        - name: nexus-persistent-storage
+          persistentVolumeClaim:
+            claimName: nexus-pv-claim
 ---
 apiVersion: v1
 kind: Service
@@ -76,7 +84,7 @@ metadata:
 spec:
   selector:
     app: nexus
-  ports:  
+  ports:
     - name: nexus-ui
       protocol: TCP
       port: 8081
@@ -92,7 +100,6 @@ metadata:
   name: nexus-ingress
   namespace: saturn-cicd
   annotations:
-    kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/proxy-body-size: "2000m"
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
@@ -102,20 +109,19 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  # - host: 192.168.0.133
-  - http:
-      paths:
-      - path: /cicd/nexus
-        pathType: Prefix
-        backend:
-          service:
-            name: nexus-service
-            port:
-              number: 8081
-      - path: /v2  
-        pathType: Prefix
-        backend:
-          service:
-            name: nexus-service
-            port:
-              number: 8082
+    - http:
+        paths:
+          - path: /cicd/nexus
+            pathType: Prefix
+            backend:
+              service:
+                name: nexus-service
+                port:
+                  number: 8081
+          - path: /v2
+            pathType: Prefix
+            backend:
+              service:
+                name: nexus-service
+                port:
+                  number: 8082
