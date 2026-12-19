@@ -51,28 +51,34 @@ spec:
         runAsGroup: 5002
         fsGroup: 5002
       containers:
-      - name: postgres
-        image: pgvector/pgvector:0.8.7-pg18-trixie
-        ports:
-        - containerPort: 5432
-        env:
-        - name: POSTGRES_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: postgres-user-pass
-              key: password
-        - name: POSTGRES_USER
-          valueFrom:
-            secretKeyRef:
-              name: postgres-user-pass
-              key: username
-        volumeMounts:
-        - name: backend-postgres-persistent-storage
-          mountPath: /var/lib/postgresql/18/docker
+        - name: postgres
+          image: pgvector/pgvector:0.8.7-pg18-trixie
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-user-pass
+                  key: password
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-user-pass
+                  key: username
+          volumeMounts:
+            - name: backend-postgres-persistent-storage
+              mountPath: /var/lib/postgresql/18/docker
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
       volumes:
-      - name: backend-postgres-persistent-storage
-        persistentVolumeClaim:
-          claimName: backend-postgres-pv-claim
+        - name: backend-postgres-persistent-storage
+          persistentVolumeClaim:
+            claimName: backend-postgres-pv-claim
 ---
 apiVersion: v1
 kind: Service

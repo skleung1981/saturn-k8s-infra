@@ -51,28 +51,37 @@ spec:
         runAsGroup: 5002
         fsGroup: 5002
       containers:
-      - name: mongo
-        image: mongo:8.3.11
-        ports:
-        - containerPort: 27017
-        env:
-        - name: MONGO_INITDB_ROOT_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: mongo-user-pass
-              key: password
-        - name: MONGO_INITDB_ROOT_USERNAME
-          valueFrom:
-            secretKeyRef:
-              name: mongo-user-pass
-              key: username
-        volumeMounts:
-        - name: backend-mongo-persistent-storage
-          mountPath: /data/db
+        - name: mongo
+          image: mongo:8.3.11
+          args:
+            - --wiredTigerCacheSizeGB
+            - "0.5"
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-user-pass
+                  key: password
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-user-pass
+                  key: username
+          volumeMounts:
+            - name: backend-mongo-persistent-storage
+              mountPath: /data/db
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
       volumes:
-      - name: backend-mongo-persistent-storage
-        persistentVolumeClaim:
-          claimName: backend-mongo-pv-claim
+        - name: backend-mongo-persistent-storage
+          persistentVolumeClaim:
+            claimName: backend-mongo-pv-claim
 ---
 apiVersion: v1
 kind: Service

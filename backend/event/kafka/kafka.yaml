@@ -90,6 +90,8 @@ spec:
               value: "1"
             - name: KAFKA_LOG_RETENTION_HOURS
               value: "72"
+            - name: KAFKA_HEAP_OPTS
+              value: "-Xms1g -Xmx1g"
           volumeMounts:
             - name: backend-kafka-persistent-storage
               mountPath: /var/lib/kafka/data
@@ -97,6 +99,12 @@ spec:
               mountPath: /opt/kafka/config
             - name: kafka-logs
               mountPath: /opt/kafka/logs
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
       volumes:
         - name: backend-kafka-persistent-storage
           persistentVolumeClaim:

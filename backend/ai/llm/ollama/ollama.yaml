@@ -9,7 +9,7 @@ spec:
     storage: 100Gi
   accessModes:
     - ReadWriteOnce
-  persistentVolumeReclaimPolicy: Retain  
+  persistentVolumeReclaimPolicy: Retain
   hostPath:
     path: /opt/saturn-backend/ollama
 ---
@@ -35,7 +35,7 @@ metadata:
 spec:
   replicas: 1
   strategy:
-       type: Recreate
+    type: Recreate
   selector:
     matchLabels:
       app: ollama
@@ -44,7 +44,7 @@ spec:
       labels:
         app: ollama
     spec:
-      securityContext:      
+      securityContext:
         runAsUser: 965
         runAsGroup: 5002
         fsGroup: 5002
@@ -58,7 +58,7 @@ spec:
             - name: OLLAMA_HOST
               value: "0.0.0.0:11434"
             - name: HOME
-              value: "/home/ollama"  
+              value: "/home/ollama"
           volumeMounts:
             - name: ollama-data
               mountPath: /home/ollama/.ollama

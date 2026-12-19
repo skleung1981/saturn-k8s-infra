@@ -129,13 +129,11 @@ metadata:
   name: grafana-ingress
   namespace: saturn-frontend
   annotations:
-    kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
   ingressClassName: nginx
   rules:
-    # - host: 192.168.0.133
     - http:
         paths:
           - path: /frontend/grafana
