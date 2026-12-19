@@ -1,6 +1,8 @@
 
 # CHANGE LOG
 
+v3.3.5 - Add resource control for saturn-cicd/saturn-backend/saturn-frontend
+
 v3.3.5 - Correct UK Weather Service
 - Port should be 8080 not 8000
 
