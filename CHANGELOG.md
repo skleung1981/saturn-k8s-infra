@@ -1,6 +1,8 @@
 
 # CHANGE LOG
 
+v3.3.6 - Use full image name due to the K8S upgrade
+
 v3.3.5 - Add resource control for saturn-cicd/saturn-backend/saturn-frontend
 
 v3.3.5 - Correct UK Weather Service

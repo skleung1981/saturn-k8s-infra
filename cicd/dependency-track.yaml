@@ -49,7 +49,7 @@ spec:
         fsGroup: 5000
       containers:
         - name: dependency-track-api
-          image: dependencytrack/apiserver:5.0.4
+          image: docker.io/dependencytrack/apiserver:5.0.4
           ports:
             - containerPort: 8080
               name: api
