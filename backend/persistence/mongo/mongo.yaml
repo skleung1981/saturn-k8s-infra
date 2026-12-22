@@ -52,7 +52,7 @@ spec:
         fsGroup: 5002
       containers:
         - name: mongo
-          image: mongo:8.3.11
+          image: docker.io/library/mongo:8.3.11
           args:
             - --wiredTigerCacheSizeGB
             - "0.5"

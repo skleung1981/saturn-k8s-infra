@@ -53,14 +53,14 @@ spec:
         fsGroup: 5002
       initContainers:
         - name: seed-config
-          image: apache/kafka:4.4.0
+          image: docker.io/apache/kafka:4.4.0
           command: [ "sh", "-c", "cp -R /opt/kafka/config/. /config-seed/" ]
           volumeMounts:
             - name: kafka-config
               mountPath: /config-seed
       containers:
         - name: kafka
-          image: apache/kafka:4.4.0
+          image: docker.io/apache/kafka:4.4.0
           ports:
             - containerPort: 9092
           env:

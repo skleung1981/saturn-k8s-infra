@@ -53,7 +53,7 @@ spec:
         fsGroup: 5002
       containers:
         - name: valkey
-          image: valkey/valkey:9.1
+          image: docker.io/valkey/valkey:9.1
           command:
             - valkey-server
             - --requirepass
