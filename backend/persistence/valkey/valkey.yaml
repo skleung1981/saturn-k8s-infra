@@ -5,6 +5,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Delete=false,Prune=false
 spec:
+  storageClassName: ""
   capacity:
     storage: 5Gi
   accessModes:
@@ -23,6 +24,7 @@ metadata:
   labels:
     app: valkey
 spec:
+  storageClassName: ""
   volumeName: backend-valkey-pv
   accessModes:
     - ReadWriteOnce
@@ -53,7 +55,7 @@ spec:
         fsGroup: 5002
       containers:
         - name: valkey
-          image: docker.io/valkey/valkey:9.1
+          image: docker.io/valkey/valkey:9.2.2
           command:
             - valkey-server
             - --requirepass
@@ -62,7 +64,7 @@ spec:
             - "60"
             - "1"
             - --loglevel
-            - debug
+            - notice
           ports:
             - containerPort: 6379
           env:

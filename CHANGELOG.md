@@ -1,6 +1,14 @@
 
 # CHANGE LOG
 
+v3.3.8 Correction of high/medium issues
+- Image version for forgejo and valkey
+- hardcoded ip address for smtp in forgejo.yaml
+- Add the storageClassName in PV and PVC
+- Change the value of cors-allow-origin in Dependency Track
+- Add strategy (Recreate) for openwebui.yaml
+- Remove some comments
+
 v3.3.7 Correction of high risk issues 
 - Add volume name and storage class in PV and PVC
 - Correct backend/README.md and frontend/README.md

@@ -49,7 +49,7 @@ spec:
         fsGroup: 5000
       containers:
         - name: forgejo
-          image: codeberg.org/forgejo/forgejo:14
+          image: codeberg.org/forgejo/forgejo:15.0.14
           ports:
             - containerPort: 3000
             - containerPort: 22
@@ -83,7 +83,7 @@ spec:
             - name: FORGEJO__mailer__PROTOCOL
               value: "smtp"
             - name: FORGEJO__mailer__SMTP_ADDR
-              value: "192.168.0.133"
+              value: "saturn"
             - name: FORGEJO__mailer__SMTP_PORT
               value: "25"
             - name: FORGEJO__mailer__FROM
@@ -122,7 +122,7 @@ spec:
       port: 2222
       targetPort: 22
 ---
-apiVersion: networking.k8s.io/v1 # Note: Standardizing for your version
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: forgejo-ingress
