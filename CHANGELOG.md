@@ -1,6 +1,13 @@
 
 # CHANGE LOG
 
+v3.3.9 - Documentation corrections and Valkey username support
+- Valkey now uses an ACL file; clients must send both username and password
+- Remove unnecessary schema grants from the Grafana database.sql
+- Add Forgejo installation steps to cicd/README.md
+- Correct the Grafana steps in frontend/README.md, gitops/README.md and the root README.md
+- Remove the obsolete version from the Dependency Track compose file
+
 v3.3.8 Correction of high/medium issues
 - Image version for forgejo and valkey
 - hardcoded ip address for smtp in forgejo.yaml
@@ -16,9 +23,9 @@ v3.3.7 Correction of high risk issues
 
 v3.3.6 - Use full image name due to the K8S upgrade
 
-v3.3.5 - Add resource control for saturn-cicd/saturn-backend/saturn-frontend
-
-v3.3.5 - Correct UK Weather Service
+v3.3.5 - Add resource control, correction of UK Weather Service and port 
+- Add resource control for saturn-cicd/saturn-backend/saturn-frontend
+- Correct UK Weather Service
 - Port should be 8080 not 8000
 
 v3.3.4 - Add K8s monitoring tool

@@ -108,6 +108,27 @@ kubectl create secret generic postgres-user-pass \
 kubectl apply -f cicd/postgres.yaml
 ```
 
+### Forgejo
+It is used to store all source code privately, an internal postgres database under saturn-cicd is used.  
+
+#### Local user/group (Optional)
+Make sure the correct permissions are applied.
+- Username (UID): cicd-forgejo (969)
+- Group (GID): cicd (5000)
+
+#### Storage
+- Path: /opt/saturn-cicd/forgejo
+- Size (GB): 20
+
+#### Steps
+Create the database first, then apply the Forgejo YAML file (do once only). Forgejo creates its tables automatically, but not the database itself.
+```bash
+kubectl exec -n saturn-cicd deploy/postgres -- \
+  psql -U <Your username> -d postgres -c 'CREATE DATABASE forgejo;'
+
+kubectl apply -f cicd/forgejo.yaml
+```
+
 ### Nexus
 Nexus Repository (`sonatype/nexus3`) is the local artifact repository. It stores build outputs and caches dependencies for Jenkins and the K8S applications, such as Docker images, Maven artifacts and PyPI packages.
 

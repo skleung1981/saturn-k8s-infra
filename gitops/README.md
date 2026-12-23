@@ -6,7 +6,6 @@ Argo CD is used for the DevOps workflow. Unlike the standard installation, a ded
 ### Create Namespace (saturn-gitops)
 ```bash
 kubectl create namespace saturn-gitops
-kubectl apply -n saturn-gitops -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
 ### Install Argo CD
 ```bash
@@ -42,7 +41,7 @@ done
 
 Add the Forgejo username and password to setup-repo.yaml and apply it. Make sure not to check in the file with a plain-text password.
 ```bash
-kubectl apply -f gitops/platforms/setup-repo.yaml
+kubectl apply -f gitops/setup-repo.yaml
 ```
  
 ## Setup Projects
@@ -112,7 +111,13 @@ kubectl apply -f gitops/platforms/setup-backend-node-exporter.yaml
 #### Kube State Metrics Exporter
 
 ```bash
-kubectl apply -f gitops/platforms/setup-kube-state-metrics.yaml
+kubectl apply -f gitops/platforms/setup-backend-kube-state-metrics.yaml
+```
+
+#### Kafka
+
+```bash
+kubectl apply -f gitops/platforms/setup-backend-kafka.yaml
 ```
 
 #### Prometheus
@@ -125,6 +130,12 @@ kubectl apply -f gitops/platforms/setup-backend-prometheus.yaml
 
 ```bash
 kubectl apply -f gitops/platforms/setup-frontend-grafana.yaml 
+```
+
+#### Adminer
+
+```bash
+kubectl apply -f gitops/platforms/setup-frontend-adminer.yaml 
 ```
 
 ### Individual Applications
