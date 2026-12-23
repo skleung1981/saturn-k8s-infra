@@ -56,16 +56,26 @@ kubectl apply -f frontend/database/adminer/adminer.yaml
 ## Monitoring Service
 ### Grafana
 
-Generate a secret key first (do once only):
-```bash
-kubectl create secret generic postgres-grafana-user-pass \
---namespace saturn-frontend \
---from-literal=username='<username>' \
---from-literal=password='<password>'
-```
+Grafana stores its data in the **backend** Postgres (`saturn-backend`), so that Postgres must be running first.
 
 To install Grafana, follow these steps:
 
-```bash
-kubectl apply -f frontend/monitoring/grafana/grafana.yaml
-```
+1. Create the database and user (do once only). In Adminer (`https://saturn:30088/frontend/adminer`), log in with:
+    - System: PostgreSQL
+    - Server: `postgres-service.saturn-backend.svc.cluster.local`
+    - Username / Password: the backend `postgres-user-pass` credentials
+
+   Replace `<Enter your password>` in [database.sql](monitoring/grafana/database.sql) with a password for Grafana, then run it in Adminer's **SQL command** page. It works from any database.
+
+2. Create the secret (do once only). The username must be `grafana` and the password must match the one used in `database.sql`:
+    ```bash
+    kubectl create secret generic postgres-grafana-user-pass \
+    --namespace saturn-frontend \
+    --from-literal=username='grafana' \
+    --from-literal=password='<password used in database.sql>'
+    ```
+
+3. Apply the YAML file:
+    ```bash
+    kubectl apply -f frontend/monitoring/grafana/grafana.yaml
+    ```

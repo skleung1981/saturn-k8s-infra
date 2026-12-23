@@ -53,13 +53,40 @@ spec:
         runAsUser: 965
         runAsGroup: 5002
         fsGroup: 5002
+      initContainers:
+        - name: generate-acl
+          image: docker.io/valkey/valkey:9.2.2
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              cat <<EOF > /acl/users.acl
+              user default off
+              user ${VALKEY_USERNAME} on >${VALKEY_PASSWORD} ~* &* +@all
+              EOF
+              chmod 600 /acl/users.acl
+          env:
+            - name: VALKEY_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: valkey-user-pass
+                  key: username
+            - name: VALKEY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: valkey-user-pass
+                  key: password
+          volumeMounts:
+            - name: valkey-acl
+              mountPath: /acl
       containers:
         - name: valkey
           image: docker.io/valkey/valkey:9.2.2
           command:
             - valkey-server
-            - --requirepass
-            - $(VALKEY_PASSWORD)
+            - --aclfile
+            - /acl/users.acl
             - --save
             - "60"
             - "1"
@@ -67,15 +94,12 @@ spec:
             - notice
           ports:
             - containerPort: 6379
-          env:
-            - name: VALKEY_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: valkey-user-pass
-                  key: password
           volumeMounts:
             - name: backend-valkey-persistent-storage
               mountPath: /data
+            - name: valkey-acl
+              mountPath: /acl
+              readOnly: true
           resources:
             requests:
               memory: "128Mi"
@@ -87,6 +111,8 @@ spec:
         - name: backend-valkey-persistent-storage
           persistentVolumeClaim:
             claimName: backend-valkey-pv-claim
+        - name: valkey-acl
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service

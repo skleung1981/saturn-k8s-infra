@@ -35,14 +35,16 @@ This is used to manage the applications in saturn-backend and saturn-frontend. A
 - AI
   - LLM
     - Ollama
+  - RAG
     - SearXNG
 - Event
   - Kafka
 - Message
   - RabbitMQ
 - Monitoring
-  - Grafana
   - Prometheus
+  - Node Exporter
+  - Kube State Metrics
 - Persistent Storage
   - Postgres (PGVector)
   - Mongo
@@ -54,5 +56,7 @@ This is used to manage the applications in saturn-backend and saturn-frontend. A
 - AI
   - LLM
     - OpenWebUI
+- Monitoring
+  - Grafana
 - Database
   - Adminer (a web portal for database management)
