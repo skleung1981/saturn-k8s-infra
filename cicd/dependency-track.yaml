@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: dependency-track-pv
 spec:
+  storageClassName: ""
   capacity:
     storage: 20Gi
   accessModes:
@@ -19,6 +20,8 @@ metadata:
   labels:
     app: dependency-track-api
 spec:
+  storageClassName: ""
+  volumeName: dependency-track-pv
   accessModes:
     - ReadWriteOnce
   resources:

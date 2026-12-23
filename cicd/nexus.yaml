@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: nexus-pv
 spec:
+  storageClassName: ""
   capacity:
     storage: 400Gi
   accessModes:
@@ -19,6 +20,8 @@ metadata:
   labels:
     app: nexus
 spec:
+  storageClassName: ""
+  volumeName: nexus-pv
   accessModes:
     - ReadWriteOnce
   resources:

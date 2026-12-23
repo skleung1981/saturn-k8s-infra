@@ -5,6 +5,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Delete=false,Prune=false
 spec:
+  storageClassName: ""
   capacity:
     storage: 30Gi
   accessModes:
@@ -23,6 +24,8 @@ metadata:
   labels:
     app: mongo
 spec:
+  storageClassName: ""
+  volumeName: backend-mongo-pv
   accessModes:
     - ReadWriteOnce
   resources:

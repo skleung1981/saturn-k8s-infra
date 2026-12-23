@@ -22,7 +22,7 @@ sudo update-ca-trust
 ### K8S setup
 
 As this is a local K8S, there is no cluster IP; the host IP is used as the node IP.
-To let pods access the host IP, update [coredns](coredns.values.yaml).
+To let pods access the host IP, add the hosts part in [coredns](coredns-configmap.yaml).
 
 ```bash
 kubectl -n kube-system edit configmap coredns

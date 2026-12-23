@@ -5,6 +5,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Delete=false,Prune=false
 spec:
+  storageClassName: ""
   capacity:
     storage: 50Gi
   accessModes:
@@ -23,6 +24,8 @@ metadata:
   labels:
     app: postgres
 spec:
+  storageClassName: ""
+  volumeName: backend-postgres-pv
   accessModes:
     - ReadWriteOnce
   resources:
