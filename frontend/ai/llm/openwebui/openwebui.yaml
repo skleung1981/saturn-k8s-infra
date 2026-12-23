@@ -37,6 +37,8 @@ metadata:
   namespace: saturn-frontend
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: openwebui
@@ -95,7 +97,7 @@ spec:
       port: 8080
       targetPort: 8080
 ---
-apiVersion: networking.k8s.io/v1 # Note: Standardizing for your version
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: openwebui-ingress
