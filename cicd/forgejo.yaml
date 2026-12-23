@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: forgejo-pv
 spec:
+  storageClassName: ""
   capacity:
     storage: 20Gi
   accessModes:
@@ -19,6 +20,8 @@ metadata:
   labels:
     app: forgejo
 spec:
+  storageClassName: ""
+  volumeName: forgejo-pv
   accessModes:
     - ReadWriteOnce
   resources:

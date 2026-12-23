@@ -24,12 +24,10 @@ The backend contains shared services such as RabbitMQ, Valkey, Mongo and Postgre
 - User permission
     - Try to use a single user (saturn-backend-user) to own all backend components
     ```bash
-    mkdir -p /opt/saturn-backend/
-    cd /opt/saturn-backend/
-    mkdir kafka mongo ollama postgres rabbitmq searxng valkey   
     sudo groupadd -g 5002 saturn-backend
-    sudo useradd -u 965 -g saturn-backend saturn-backend-user
-    sudo chown -R saturn-backend-user:saturn-backend saturn-backend
+    sudo useradd -u 965 -g saturn-backend saturn-backend-user 
+    sudo mkdir -p /opt/saturn-backend/{kafka,mongo,ollama,postgres,prometheus,rabbitmq,valkey} 
+    sudo chown -R saturn-backend-user:saturn-backend /opt/saturn-backend
     ```
   
 ## Notice

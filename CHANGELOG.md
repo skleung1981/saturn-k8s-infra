@@ -1,6 +1,11 @@
 
 # CHANGE LOG
 
+v3.3.7 Correction of high risk issues 
+- Add volume name and storage class in PV and PVC
+- Correct backend/README.md and frontend/README.md
+- Update and rename coredns.values.yaml to coredns.configmap.yaml 
+
 v3.3.6 - Use full image name due to the K8S upgrade
 
 v3.3.5 - Add resource control for saturn-cicd/saturn-backend/saturn-frontend

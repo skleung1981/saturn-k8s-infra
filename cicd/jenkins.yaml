@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: jenkins-pv
 spec:
+  storageClassName: ""
   capacity:
     storage: 150Gi
   accessModes:
@@ -19,6 +20,8 @@ metadata:
   labels:
     app: jenkins
 spec:
+  storageClassName: ""
+  volumeName: jenkins-pv
   accessModes:
     - ReadWriteOnce
   resources:

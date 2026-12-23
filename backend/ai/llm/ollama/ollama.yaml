@@ -5,6 +5,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Delete=false,Prune=false
 spec:
+  storageClassName: ""
   capacity:
     storage: 100Gi
   accessModes:
@@ -21,6 +22,8 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: Delete=false,Prune=false
 spec:
+  storageClassName: ""
+  volumeName: ollama-pv
   accessModes:
     - ReadWriteOnce
   resources:

@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: postgres-pv
 spec:
+  storageClassName: ""
   capacity:
     storage: 30Gi
   accessModes:
@@ -19,6 +20,8 @@ metadata:
   labels:
     app: postgres
 spec:
+  storageClassName: ""
+  volumeName: postgres-pv
   accessModes:
     - ReadWriteOnce
   resources:

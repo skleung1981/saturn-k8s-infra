@@ -18,12 +18,10 @@ The frontend contains user-facing applications such as OpenWebUI.
 - User permission
     - Try to use a single user to own all frontend components
     ```bash
-    mkdir -p /opt/saturn-frontend/
-    cd /opt/saturn-frontend/
-    mkdir openwebui
     sudo groupadd -g 5001 saturn-frontend
     sudo useradd -u 964 -g saturn-frontend saturn-frontend-user
-    sudo chown -R saturn-frontend-user:saturn-frontend saturn-frontend
+    sudo mkdir -p /opt/saturn-frontend/{openwebui,grafana} 
+    sudo chown -R saturn-frontend-user:saturn-frontend /opt/saturn-frontend
     ```
 
 ## OpenWebUI Service
